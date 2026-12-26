@@ -1,6 +1,7 @@
 import express from 'express'
 import cors from 'cors'
-import contactRouter from './routes/contact.js'   // ← naya
+import contactRouter from './routes/contact.js'
+import auditRouter from './routes/audit.js'        // ← naya
 
 const app = express()
 const PORT = process.env.PORT || 4000
@@ -17,8 +18,9 @@ app.get('/api/health', (req, res) => {
   })
 })
 
-// Contact
-app.use('/api/contact', contactRouter)   // ← naya
+// Routes
+app.use('/api/contact', contactRouter)
+app.use('/api/audit', auditRouter)                 // ← naya
 
 // 404
 app.use((req, res) => {

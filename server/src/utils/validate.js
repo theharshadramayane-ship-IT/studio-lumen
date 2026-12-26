@@ -6,7 +6,6 @@ export function isString(v, min = 1, max = 10000) {
 
 export function isEmail(v) {
   if (typeof v !== 'string') return false
-  // Basic email shape — good enough for forms (not RFC-perfect)
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim())
 }
 
@@ -25,9 +24,11 @@ export function isInList(v, list) {
   return list.includes(v)
 }
 
-export function isInListOrArray(v, list) {
-  if (Array.isArray(v)) return v.length > 0 && v.every(x => list.includes(x))
-  return list.includes(v)
+// Array of strings, each must be in `list`, and length between min..max
+export function isArrayOfList(v, list, min = 1, max = 20) {
+  if (!Array.isArray(v)) return false
+  if (v.length < min || v.length > max) return false
+  return v.every(x => list.includes(x))
 }
 
 export function isIntInRange(v, min, max) {
