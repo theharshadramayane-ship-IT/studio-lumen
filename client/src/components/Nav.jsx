@@ -19,7 +19,6 @@ export default function Nav() {
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
-  // Close mobile menu on route change + lock body scroll
   useEffect(() => {
     document.body.classList.toggle('menu-open', open)
     return () => document.body.classList.remove('menu-open')
@@ -70,7 +69,12 @@ export default function Nav() {
       <div className={`mnav ${open ? 'on' : ''}`} aria-hidden={!open}>
         <nav>
           {LINKS.map((l, i) => (
-            <NavLink key={l.to} to={l.to} onClick={() => setOpen(false)} end={l.to === '/'}>
+            <NavLink
+              key={l.to}
+              to={l.to}
+              onClick={() => setOpen(false)}
+              end={l.to === '/'}
+            >
               {l.label}
               <small>0{i + 1}</small>
             </NavLink>

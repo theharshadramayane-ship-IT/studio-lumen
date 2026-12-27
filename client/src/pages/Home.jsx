@@ -1,7 +1,7 @@
 export default function Home() {
   return (
-    <main>
-      <section className="sec">
+    <>
+      <section className="sec" style={{ paddingTop: '140px' }}>
         <div className="wrap">
           <span className="eyebrow" data-r>Studio Lumen</span>
           <h1 style={{ marginTop: '24px' }} data-r>
@@ -43,6 +43,6 @@ export default function Home() {
           </div>
         </div>
       </section>
-    </main>
+    </>
   )
 }

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 
-const DURATION = 1800 // ms — full preloader duration
+const DURATION = 1800
 
 export default function Preloader() {
   const [done, setDone] = useState(false)
@@ -15,7 +15,6 @@ export default function Preloader() {
 
     const tick = (now) => {
       const t = Math.min(1, (now - start) / DURATION)
-      // Eased progress for the counter
       const eased = 1 - Math.pow(1 - t, 3)
       setCount(Math.round(eased * 100))
 
@@ -24,8 +23,6 @@ export default function Preloader() {
       } else {
         setDone(true)
         document.documentElement.classList.remove('is-loading')
-        // Let CSS transition finish before removing from DOM
-        setTimeout(() => rootRef.current?.remove?.(), 700)
       }
     }
 
@@ -35,8 +32,6 @@ export default function Preloader() {
       document.documentElement.classList.remove('is-loading')
     }
   }, [])
-
-  if (done && !rootRef.current) return null
 
   return (
     <div

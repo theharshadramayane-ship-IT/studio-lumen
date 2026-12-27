@@ -36,7 +36,7 @@ export default function Layout({ children }) {
       <Preloader />
       <div id="top" />
       <Nav />
-      <main>{children}</main>
+      {children}
       <Footer />
     </>
   )

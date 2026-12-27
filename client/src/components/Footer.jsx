@@ -34,15 +34,21 @@ export default function Footer() {
           <div>
             <h4>Contact</h4>
             <ul>
-              <li><a href="mailto:hello@studiolumen.example">hello@studiolumen.example</a></li>
-              <li><a href="tel:+910000000000">+91 00000 00000</a></li>
+              <li>
+                <a href="mailto:hello@studiolumen.example">
+                  hello@studiolumen.example
+                </a>
+              </li>
+              <li>
+                <a href="tel:+910000000000">+91 00000 00000</a>
+              </li>
             </ul>
           </div>
         </div>
 
         <div className="foot-bottom">
           <span>© {new Date().getFullYear()} Studio Lumen. All rights reserved.</span>
-          <a href="#top" data-go="#top">Back to top ↑</a>
+          <a href="#top">Back to top ↑</a>
         </div>
       </div>
     </footer>
