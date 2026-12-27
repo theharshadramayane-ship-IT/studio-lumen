@@ -23,6 +23,7 @@ export default function Preloader() {
       } else {
         setDone(true)
         document.documentElement.classList.remove('is-loading')
+        window.dispatchEvent(new CustomEvent('lumen:loaded'))
       }
     }
 
