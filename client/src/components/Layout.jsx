@@ -3,17 +3,18 @@ import { useLocation } from 'react-router-dom'
 import { initLenis, destroyLenis, getLenis } from '../animations/lenis.js'
 import { initReveal, killAllTriggers } from '../animations/reveal.js'
 import { ScrollTrigger } from '../animations/gsap.js'
+import Nav from './Nav.jsx'
+import Footer from './Footer.jsx'
+import Preloader from './Preloader.jsx'
 
 export default function Layout({ children }) {
   const location = useLocation()
 
-  // Init Lenis once
   useEffect(() => {
     initLenis()
     return () => destroyLenis()
   }, [])
 
-  // On route change: scroll to top + re-init reveal + refresh triggers
   useEffect(() => {
     const lenis = getLenis()
     if (lenis) {
@@ -23,14 +24,20 @@ export default function Layout({ children }) {
     }
 
     killAllTriggers()
-
     const id = requestAnimationFrame(() => {
       initReveal(document)
       ScrollTrigger.refresh()
     })
-
     return () => cancelAnimationFrame(id)
   }, [location.pathname])
 
-  return <>{children}</>
+  return (
+    <>
+      <Preloader />
+      <div id="top" />
+      <Nav />
+      <main>{children}</main>
+      <Footer />
+    </>
+  )
 }
