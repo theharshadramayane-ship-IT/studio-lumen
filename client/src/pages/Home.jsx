@@ -1,6 +1,10 @@
 import { useEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
 import { initHero } from '../animations/hero.js'
+import Services from '../components/Services.jsx'
+import FeaturedWork from '../components/FeaturedWork.jsx'
+import ProcessNumbers from '../components/ProcessNumbers.jsx'
+
 
 export default function Home() {
   const rootRef = useRef(null)
@@ -58,7 +62,6 @@ export default function Home() {
             </div>
           </div>
 
-          {/* Right visual — pure CSS/SVG (baad mein aapki image laga sakte hain) */}
           <div className="hero-visual">
             <div className="hero-ring" aria-hidden="true">
               <svg viewBox="0 0 100 100" preserveAspectRatio="none">
@@ -83,24 +86,68 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ============ TEST REVEAL SECTION ============ */}
-      <section className="sec" style={{ paddingTop: 0 }}>
+      {/* ============ TRUST / MARQUEE ============ */}
+      <section className="trust" aria-label="Brands we have worked with">
+        <div className="wrap trust-h">
+          <span className="eyebrow" data-r>
+            Trusted by founders &amp; teams
+          </span>
+          <Link to="/work" className="tlink" data-r>
+            See our work <i>→</i>
+          </Link>
+        </div>
+
+        <div className="mq" aria-hidden="true">
+          <div className="mq-t">
+            {[
+              'Northstar',
+              'Aperture',
+              'Kinetik',
+              'Veloce',
+              'Halcyon',
+              'Monolith',
+              'Onyx',
+              'Quanta',
+              'Solstice',
+              'Strata',
+            ].flatMap((name, idx) => [
+              <span key={`${name}-${idx}`}>{name}</span>,
+              <i key={`dot-${name}-${idx}`} />,
+            ])}
+          </div>
+        </div>
+
         <div className="wrap">
-          <div
-            data-r
-            style={{
-              height: '320px',
-              background: 'var(--paper-warm)',
-              borderRadius: '24px',
-              display: 'grid',
-              placeItems: 'center',
-              color: 'var(--muted)',
-            }}
-          >
-            Scroll to test reveal
+          <div className="trust-s" data-r>
+            <div>
+              <b>100+</b>
+              <small>Brands worked with</small>
+            </div>
+            <div>
+              <b>95%</b>
+              <small>Client retention</small>
+            </div>
+            <div>
+              <b>10M+</b>
+              <small>Content impressions</small>
+            </div>
+            <div>
+              <b>10+</b>
+              <small>Countries reached</small>
+            </div>
           </div>
         </div>
       </section>
+
+      {/* ============ SERVICES ============ */}
+      <Services />
+
+      {/* ============ FEATURED WORK ============ */}
+      <FeaturedWork />
+
+      <ProcessNumbers />
+
+
     </div>
   )
 }
