@@ -4,7 +4,7 @@ import { initHero } from '../animations/hero.js'
 import Services from '../components/Services.jsx'
 import FeaturedWork from '../components/FeaturedWork.jsx'
 import ProcessNumbers from '../components/ProcessNumbers.jsx'
-
+import TestimonialsCta from '../components/TestimonialsCta.jsx'
 
 export default function Home() {
   const rootRef = useRef(null)
@@ -145,9 +145,11 @@ export default function Home() {
       {/* ============ FEATURED WORK ============ */}
       <FeaturedWork />
 
+      {/* ============ PROCESS + NUMBERS ============ */}
       <ProcessNumbers />
 
-
+      {/* ============ TESTIMONIALS + CTA ============ */}
+      <TestimonialsCta />
     </div>
   )
 }

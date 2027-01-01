@@ -1173,3 +1173,119 @@ html.is-loading body {
     grid-template-columns: 1fr;
   }
 }
+
+/* ============ Testimonials ============ */
+.vc-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(14px, 1.6vw, 24px);
+}
+
+.vc-card {
+  background: var(--ink);
+  color: var(--paper);
+  border-radius: 24px;
+  padding: clamp(22px, 2.4vw, 32px);
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.5s var(--ease);
+}
+.vc-card:hover {
+  transform: translateY(-6px);
+}
+
+.vc-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+.vc-av {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  font-weight: 600;
+}
+.vc-stars {
+  color: var(--accent);
+  letter-spacing: 2px;
+  font-size: 14px;
+}
+.vc-card blockquote {
+  color: rgba(244, 242, 238, 0.85);
+  font-size: 15.5px;
+  line-height: 1.6;
+  margin-bottom: 24px;
+}
+.vc-card cite {
+  margin-top: auto;
+  font-style: normal;
+}
+.vc-card cite b {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 500;
+}
+.vc-card cite span {
+  display: block;
+  font-size: 13px;
+  color: rgba(244, 242, 238, 0.6);
+  margin-top: 2px;
+}
+
+/* ============ Closing CTA ============ */
+.cta-card {
+  position: relative;
+  overflow: hidden;
+  background: var(--paper-warm);
+  border-radius: clamp(24px, 3vw, 44px);
+  padding: clamp(52px, 7vw, 110px) var(--pad);
+  text-align: center;
+}
+
+.cta-card h2 {
+  max-width: 22ch;
+  margin: 20px auto 18px;
+  font-size: clamp(28px, 3.6vw, 54px);
+  line-height: 1.08;
+}
+.cta-card .lead {
+  margin: 0 auto 34px;
+  max-width: 46ch;
+}
+
+.cta-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+}
+
+.hx-deco {
+  position: absolute;
+  width: clamp(140px, 16vw, 240px);
+  aspect-ratio: 1 / 1.12;
+  clip-path: var(--hex);
+  background: rgba(46, 91, 255, 0.12);
+  pointer-events: none;
+}
+.hx-deco.a {
+  top: -12%;
+  left: -4%;
+}
+.hx-deco.b {
+  bottom: -16%;
+  right: -3%;
+  background: rgba(11, 13, 16, 0.06);
+}
+
+@media (max-width: 1000px) {
+  .vc-grid {
+    grid-template-columns: 1fr;
+  }
+}
