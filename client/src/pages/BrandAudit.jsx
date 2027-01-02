@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { usePageMeta } from '../hooks/usePageMeta.js' // ✅ NEW: meta hook import
 
 const API_URL = 'http://localhost:4000/api/audit'
 
@@ -67,6 +68,13 @@ const SUPPORT_OPTIONS = [
 ]
 
 export default function BrandAudit() {
+  // ✅ NEW: Page title + meta description
+  usePageMeta({
+    title: 'Brand Audit · Studio Lumen',
+    description:
+      'Get a personalised brand audit across Feel, Look and Grow.',
+  })
+
   const [step, setStep] = useState(1)
   const [status, setStatus] = useState('idle') // idle | sending | success | error
   const [fieldErrors, setFieldErrors] = useState({})
@@ -190,7 +198,10 @@ export default function BrandAudit() {
             Brand Audit · Studio Lumen
           </span>
           <h1 style={{ marginTop: '20px' }} data-r>
-            Let’s get to know <em style={{ color: 'var(--accent)', fontStyle: 'normal' }}>your brand.</em>
+            Let’s get to know{' '}
+            <em style={{ color: 'var(--accent)', fontStyle: 'normal' }}>
+              your brand.
+            </em>
           </h1>
           <p className="lead" style={{ marginTop: '16px' }} data-r>
             Answer a few questions about your business and where you want to go.
