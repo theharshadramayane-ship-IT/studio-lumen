@@ -1,4 +1,5 @@
 import { isString, isEmail } from '../utils/validate.js'
+import { sendMail } from '../utils/mailer.js'
 import db from '../db.js'
 
 const EMAIL_MAX = 200
@@ -12,13 +13,11 @@ const insertContact = db.prepare(
 export async function postContact(req, res) {
   const { name, email, message, website } = req.body || {}
 
-  // Honeypot
   if (website && String(website).trim() !== '') {
     console.log('[contact] honeypot triggered — spam rejected')
     return res.json({ ok: true, message: "Thanks, we'll be in touch." })
   }
 
-  // Validate
   const errors = {}
   if (!isString(name, NAME_MIN, NAME_MAX)) {
     errors.name = `Must be ${NAME_MIN}–${NAME_MAX} characters`
@@ -44,11 +43,22 @@ export async function postContact(req, res) {
     message: message.trim(),
   }
 
-  // Insert into SQLite
   const info = insertContact.run(clean)
   const id = `c_${info.lastInsertRowid}`
 
   console.log('[contact] saved:', { id, ...clean })
+
+  // Send notification email (dev logs to console)
+  try {
+    await sendMail({
+      subject: `New enquiry from ${clean.name}`,
+      replyTo: clean.email,
+      text: `Name: ${clean.name}\nEmail: ${clean.email}\n\n${clean.message}\n\n— Ref ${id}`,
+    })
+  } catch (err) {
+    console.error('[contact] email failed:', err.message)
+    // Do not fail the request — submission is already saved in DB
+  }
 
   return res.json({
     ok: true,

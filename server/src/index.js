@@ -1,12 +1,19 @@
+import 'dotenv/config'
 import express from 'express'
 import cors from 'cors'
 import contactRouter from './routes/contact.js'
-import auditRouter from './routes/audit.js'        // ← naya
+import auditRouter from './routes/audit.js'
 
 const app = express()
 const PORT = process.env.PORT || 4000
 
-app.use(cors({ origin: ['http://localhost:5173'], credentials: true }))
+app.use(
+  cors({
+    origin: [process.env.FRONTEND_ORIGIN || 'http://localhost:5173'],
+    credentials: true,
+  })
+)
+
 app.use(express.json({ limit: '100kb' }))
 
 // Health
@@ -20,7 +27,7 @@ app.get('/api/health', (req, res) => {
 
 // Routes
 app.use('/api/contact', contactRouter)
-app.use('/api/audit', auditRouter)                 // ← naya
+app.use('/api/audit', auditRouter)
 
 // 404
 app.use((req, res) => {
