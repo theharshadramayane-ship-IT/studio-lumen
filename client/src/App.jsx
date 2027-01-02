@@ -4,6 +4,7 @@ import Home from './pages/Home.jsx'
 import Work from './pages/Work.jsx'
 import About from './pages/About.jsx'
 import Contact from './pages/Contact.jsx'
+import BrandAudit from './pages/BrandAudit.jsx'
 import NotFound from './pages/NotFound.jsx'
 
 export default function App() {
@@ -14,6 +15,7 @@ export default function App() {
         <Route path="/work" element={<Work />} />
         <Route path="/about" element={<About />} />
         <Route path="/contact" element={<Contact />} />
+        <Route path="/brand-audit" element={<BrandAudit />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
     </Layout>
