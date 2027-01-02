@@ -1,9 +1,19 @@
 import { Link, useParams } from 'react-router-dom'
 import { PROJECTS } from '../data/projects.js'
+import { usePageMeta } from '../hooks/usePageMeta.js' // ✅ NEW: meta hook import
 
 export default function CaseStudy() {
   const { slug } = useParams()
   const project = PROJECTS.find((p) => p.slug === slug)
+
+  // ✅ NEW: Page title + meta description (hook hamesha top par, early return se pehle)
+  // Agar project mila toh uska title/summary, warna fallback
+  usePageMeta({
+    title: project ? `${project.title} · Studio Lumen` : 'Case study · Studio Lumen',
+    description: project
+      ? project.summary
+      : 'Studio Lumen case study.',
+  })
 
   if (!project) {
     return (
