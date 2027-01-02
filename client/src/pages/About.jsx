@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import { usePageMeta } from '../hooks/usePageMeta.js' // ✅ NEW: meta hook import
 
 const PILLARS = [
   {
@@ -65,6 +66,13 @@ const BELIEFS = [
 ]
 
 export default function About() {
+  // ✅ NEW: Page title + meta description
+  usePageMeta({
+    title: 'About · Studio Lumen',
+    description:
+      'Studio Lumen is a branding and digital studio bringing strategy, design, content and growth together.',
+  })
+
   return (
     <div className="about-page">
       {/* ============ HERO ============ */}
