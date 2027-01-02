@@ -1,7 +1,8 @@
 import { useState } from 'react'
 import { usePageMeta } from '../hooks/usePageMeta.js' // ✅ NEW: meta hook import
 
-const API_URL = 'http://localhost:4000/api/contact'
+// ✅ NEW: env se API base URL
+const API_URL = `${import.meta.env.VITE_API_URL || 'http://localhost:4000'}/api/contact`
 
 export default function Contact() {
   // ✅ NEW: Page title + meta description
