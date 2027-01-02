@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { PROJECTS } from '../data/projects.js'
+import { usePageMeta } from '../hooks/usePageMeta.js' // ✅ NEW: meta hook import
 
 const FILTERS = [
   { id: 'all', label: 'All work' },
@@ -11,6 +12,12 @@ const FILTERS = [
 
 export default function Work() {
   const [filter, setFilter] = useState('all')
+
+  // ✅ NEW: Page title + meta description
+  usePageMeta({
+    title: 'Work · Studio Lumen',
+    description: 'Selected brand, web and content projects by Studio Lumen.',
+  })
 
   const visible =
     filter === 'all'
