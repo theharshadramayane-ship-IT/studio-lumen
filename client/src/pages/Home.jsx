@@ -5,9 +5,17 @@ import Services from '../components/Services.jsx'
 import FeaturedWork from '../components/FeaturedWork.jsx'
 import ProcessNumbers from '../components/ProcessNumbers.jsx'
 import TestimonialsCta from '../components/TestimonialsCta.jsx'
+import { usePageMeta } from '../hooks/usePageMeta.js' // ✅ NEW: meta hook import
 
 export default function Home() {
   const rootRef = useRef(null)
+
+  // ✅ NEW: Page title + meta description
+  usePageMeta({
+    title: 'Studio Lumen — We build brands that perform',
+    description:
+      'Studio Lumen is a branding, web and growth studio — strategy, identity, websites and content built to perform.',
+  })
 
   useEffect(() => {
     const cleanup = initHero(rootRef.current)
